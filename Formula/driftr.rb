@@ -5,21 +5,21 @@
 class Driftr < Formula
   desc "Fast JavaScript toolchain versioning without the friction"
   homepage "https://github.com/StackMade/driftr"
-  version "2.0.2"
+  version "2.1.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/StackMade/Driftr/releases/download/v2.0.2/driftr_2.0.2_darwin_amd64.tar.gz"
-      sha256 "ff8cd84ea9983d932873e7e96f9155c61df7e55ac9981cbd60f3b0bc00a6c299"
+      url "https://github.com/StackMade/Driftr/releases/download/v2.1.0/driftr_2.1.0_darwin_amd64.tar.gz"
+      sha256 "a9f522047168da5e25ee7c4d8a296edfd4ccff1b2374b2e99c8e766ba5c0ce56"
 
       define_method(:install) do
         bin.install "driftr"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/StackMade/Driftr/releases/download/v2.0.2/driftr_2.0.2_darwin_arm64.tar.gz"
-      sha256 "0a9b2cbaf04c5e89e40071df1a0d2410e4c2365945466a4e46c03c21180a7d2d"
+      url "https://github.com/StackMade/Driftr/releases/download/v2.1.0/driftr_2.1.0_darwin_arm64.tar.gz"
+      sha256 "ad504d41c87d2ba12903f5f23338e75b5ef2d3d8cbb833ee577f1367ee702f90"
 
       define_method(:install) do
         bin.install "driftr"
@@ -29,15 +29,15 @@ class Driftr < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/StackMade/Driftr/releases/download/v2.0.2/driftr_2.0.2_linux_amd64.tar.gz"
-      sha256 "dce3d368d74e849bc67ce742a9b46b032269f4f1b9f3f317487c5285b39fb346"
+      url "https://github.com/StackMade/Driftr/releases/download/v2.1.0/driftr_2.1.0_linux_amd64.tar.gz"
+      sha256 "40260bf9e45441fd4135d79aedefb1f7456290720871501830d0e9831a2ea29d"
       define_method(:install) do
         bin.install "driftr"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/StackMade/Driftr/releases/download/v2.0.2/driftr_2.0.2_linux_arm64.tar.gz"
-      sha256 "00deb60ec13cd0e019c0e491a3be1b0e323aa74a4a0814580fe20729b93e466a"
+      url "https://github.com/StackMade/Driftr/releases/download/v2.1.0/driftr_2.1.0_linux_arm64.tar.gz"
+      sha256 "4e20a26ac52987f691f2107116cd5a96b2a852f6b29b343d2226b1de12e0e5ab"
       define_method(:install) do
         bin.install "driftr"
       end
@@ -64,6 +64,9 @@ class Driftr < Formula
         echo 'export PATH="$HOME/.driftr/bin:$PATH"' >> ~/.zshrc
 
       Or run `driftr doctor --fix` to configure PATH automatically.
+
+      To teach AI coding agents (Claude Code, Codex, ...) to use driftr:
+        driftr agents install
     EOS
   end
 
